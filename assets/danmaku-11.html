@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小鲸鱼直播弹幕 · 11 种样式</title>
+
+  <style>
+    /* =========================================================
+       01. 弹幕公共样式
+       ========================================================= */
+
+    .dm {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      gap: 7px;
+
+      width: fit-content;
+      box-sizing: border-box;
+      padding: 7px 15px;
+
+      font-family:
+        "PingFang SC",
+        "Microsoft YaHei",
+        "Noto Sans SC",
+        Arial,
+        sans-serif;
+
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: .3px;
+
+      white-space: nowrap;
+      vertical-align: middle;
+      user-select: none;
+
+      color: #ffffff;
+
+      transform-origin: center center;
+      animation: dm-pop .48s both;
+      animation-timing-function: cubic-bezier(.22, .8, .32, 1);
+
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* SVG 公共图标 */
+
+    .dm .dm-icon {
+      display: block;
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      overflow: visible;
+    }
+
+    /* 弹性入场动画 */
+
+    @keyframes dm-pop {
+      0% {
+        opacity: 0;
+        transform: scale(.8);
+      }
+
+      55% {
+        opacity: 1;
+        transform: scale(1.075);
+      }
+
+      78% {
+        transform: scale(.975);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* =========================================================
+       02. dm-1 普通弹幕
+       深海军蓝 · 鲸鱼尾巴
+       ========================================================= */
+
+    .dm-1 {
+      background: rgba(10, 25, 55, .72);
+
+      border: 1px solid #4da3ff;
+      border-radius: 999px;
+
+      color: #ffffff;
+      font-weight: 600;
+
+      box-shadow:
+        0 2px 6px rgba(4, 24, 60, .18),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    }
+
+    .dm-1 .dm-icon {
+      width: 14px;
+      height: 14px;
+      color: #75c5ff;
+    }
+
+    /* =========================================================
+       03. dm-2 主播专属
+       金色皇冠 · 尊贵微光
+       ========================================================= */
+
+    .dm-2 {
+      padding: 7px 17px 7px 13px;
+
+      background: rgba(47, 31, 8, .94);
+
+      border: 1.5px solid #fbbf24;
+      border-radius: 9px 18px 18px 9px;
+
+      color: #ffda68;
+      font-weight: 800;
+      letter-spacing: .5px;
+
+      box-shadow:
+        0 0 7px rgba(251, 191, 36, .5),
+        0 0 16px rgba(251, 191, 36, .22),
+        inset 0 0 10px rgba(251, 191, 36, .13);
+
+      text-shadow: 0 0 7px rgba(251, 191, 36, .4);
+    }
+
+    .dm-2 .dm-icon {
+      width: 19px;
+      height: 19px;
+
+      color: #fbbf24;
+
+      filter: drop-shadow(
+        0 0 3px rgba(251, 191, 36, .6)
+      );
+    }
+
+    /* =========================================================
+       04. dm-3 自己发送
+       薄荷绿 · 已发送对勾
+       ========================================================= */
+
+    .dm-3 {
+      padding: 7px 16px 7px 11px;
+
+      background: rgba(5, 55, 46, .92);
+
+      border: 1.5px solid #34d399;
+      border-radius: 18px 18px 5px 18px;
+
+      color: #d1fae5;
+      font-weight: 600;
+
+      box-shadow:
+        0 3px 8px rgba(6, 95, 70, .22),
+        inset 0 0 8px rgba(52, 211, 153, .08);
+    }
+
+    .dm-3 .dm-icon {
+      width: 17px;
+      height: 17px;
+      color: #34d399;
+    }
+
+    /* =========================================================
+       05. dm-4 666 爆款
+       橙红渐变 · 超大粗体 · 无边框
+       ========================================================= */
+
+    .dm-4 {
+      padding: 3px 6px;
+
+      background: none;
+      border: none;
+
+      font-size: 22px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: .8px;
+
+      color: #ff571f;
+
+      -webkit-text-stroke: .55px #9f310c;
+
+      filter:
+        drop-shadow(0 2px 0 rgba(133, 37, 8, .8))
+        drop-shadow(0 3px 5px rgba(255, 82, 20, .4));
+    }
+
+    @supports (background-clip: text) or
+              (-webkit-background-clip: text) {
+
+      .dm-4 {
+        background-image: linear-gradient(
+          180deg,
+          #ffdc57 0%,
+          #ff972f 32%,
+          #ff571c 65%,
+          #ef2612 100%
+        );
+
+        background-clip: text;
+        -webkit-background-clip: text;
+
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    /* =========================================================
+       06. dm-5 彩虹弹幕
+       双层背景 · 彩虹渐变描边
+       ========================================================= */
+
+    .dm-5 {
+      padding: 7px 17px;
+
+      border: 2px solid transparent;
+      border-radius: 999px;
+
+      background:
+        linear-gradient(
+          #15172e,
+          #15172e
+        ) padding-box,
+
+        linear-gradient(
+          105deg,
+          #ff5484 0%,
+          #ff884d 16%,
+          #ffe054 32%,
+          #42e7a0 48%,
+          #43d8ff 64%,
+          #7887ff 81%,
+          #ed69ff 100%
+        ) border-box;
+
+      color: #ffffff;
+      font-weight: 700;
+
+      box-shadow:
+        0 2px 7px rgba(34, 30, 81, .25),
+        0 0 10px rgba(144, 110, 255, .15);
+
+      text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+    }
+
+    /* =========================================================
+       07. dm-6 水花气泡
+       半透明水蓝 · 圆润高光
+       ========================================================= */
+
+    .dm-6 {
+      padding: 10px 20px 9px;
+
+      background-color: rgba(121, 216, 255, .25);
+
+      /* 半透明浅色内层，增强深色背景下的可读性 */
+      background-image: linear-gradient(
+        165deg,
+        rgba(241, 252, 255, .82),
+        rgba(177, 230, 255, .68)
+      );
+
+      border: 1.5px solid rgba(116, 210, 255, .95);
+
+      border-radius: 32px 26px 32px 24px;
+
+      color: #103c70;
+      font-weight: 700;
+
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, .85),
+        inset 0 -3px 6px rgba(65, 175, 245, .2),
+        0 3px 6px rgba(32, 134, 212, .18);
+    }
+
+    /* 左上方大高光 */
+
+    .dm-6::before {
+      content: "";
+
+      position: absolute;
+      top: 5px;
+      left: 11px;
+
+      width: 9px;
+      height: 4px;
+
+      border-radius: 100%;
+      background: rgba(255, 255, 255, .98);
+
+      transform: rotate(-23deg);
+
+      pointer-events: none;
+    }
+
+    /* 左上方小高光 */
+
+    .dm-6::after {
+      content: "";
+
+      position: absolute;
+      top: 4px;
+      left: 23px;
+
+      width: 3px;
+      height: 3px;
+
+      border-radius: 50%;
+      background: #ffffff;
+
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       08. dm-7 云朵弹幕
+       白色云团 · 上下圆形凸起
+       ========================================================= */
+
+    .dm-7 {
+      isolation: isolate;
+
+      padding: 9px 21px;
+
+      background: #ffffff;
+
+      border: none;
+      border-radius: 999px;
+
+      color: #173e82;
+      font-weight: 700;
+
+      filter:
+        drop-shadow(0 1px 0 #b9d8fb)
+        drop-shadow(0 3px 5px rgba(35, 86, 150, .22));
+    }
+
+    .dm-7::before,
+    .dm-7::after {
+      content: "";
+
+      position: absolute;
+      z-index: -1;
+
+      background: #ffffff;
+      border-radius: 50%;
+
+      pointer-events: none;
+    }
+
+    /* 上方云朵凸起 */
+
+    .dm-7::before {
+      top: -7px;
+      left: 20%;
+
+      width: 27px;
+      height: 22px;
+    }
+
+    /* 下方云朵凸起 */
+
+    .dm-7::after {
+      right: 19%;
+      bottom: -5px;
+
+      width: 21px;
+      height: 17px;
+    }
+
+    /* =========================================================
+       09. dm-8 星星弹幕
+       深紫星空 · 金色星芒
+       ========================================================= */
+
+    .dm-8 {
+      padding: 8px 24px;
+
+      background: rgba(46, 16, 101, .8);
+
+      border: 1px solid rgba(192, 132, 252, .8);
+      border-radius: 12px;
+
+      color: #f5edff;
+      font-weight: 700;
+      letter-spacing: .6px;
+
+      box-shadow:
+        0 2px 8px rgba(55, 20, 110, .25),
+        inset 0 0 12px rgba(168, 85, 247, .18);
+
+      text-shadow:
+        0 0 5px rgba(255, 255, 255, .55),
+        0 0 10px rgba(196, 120, 255, .8);
+    }
+
+    .dm-8::before,
+    .dm-8::after {
+      content: "";
+
+      position: absolute;
+
+      background: #ffda5b;
+
+      clip-path: polygon(
+        50% 0%,
+        63% 36%,
+        100% 50%,
+        63% 64%,
+        50% 100%,
+        37% 64%,
+        0% 50%,
+        37% 36%
+      );
+
+      pointer-events: none;
+    }
+
+    .dm-8::before {
+      top: 5px;
+      left: 5px;
+
+      width: 14px;
+      height: 14px;
+
+      transform: rotate(12deg);
+    }
+
+    .dm-8::after {
+      right: 7px;
+      bottom: 6px;
+
+      width: 10px;
+      height: 10px;
+
+      background: #fff1a6;
+
+      transform: rotate(-12deg);
+    }
+
+    /* =========================================================
+       10. dm-9 高能预警
+       警示红 · 科技切角
+       ========================================================= */
+
+    .dm-9 {
+      padding: 9px 19px 9px 16px;
+
+      background: #dc2626;
+
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+
+      clip-path: polygon(
+        10px 0,
+        100% 0,
+        100% calc(100% - 10px),
+        calc(100% - 10px) 100%,
+        0 100%,
+        0 10px
+      );
+
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, .2),
+        inset 0 -3px 0 rgba(126, 0, 0, .25);
+
+      text-shadow: 0 1px 2px rgba(100, 0, 0, .3);
+    }
+
+    /* 感叹号图标 */
+
+    .dm-9::before {
+      content: "!";
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      flex: 0 0 17px;
+
+      width: 17px;
+      height: 17px;
+
+      background: #ffffff;
+      border-radius: 50%;
+
+      color: #dc2626;
+
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+
+      text-shadow: none;
+    }
+
+    /* =========================================================
+       11. dm-10 冰霜弹幕
+       冰晶蓝 · 雪花 · 冷色玻璃质感
+       ========================================================= */
+
+    .dm-10 {
+      padding: 8px 17px 8px 13px;
+
+      background-color: rgba(135, 211, 248, .72);
+
+      background-image: linear-gradient(
+        135deg,
+        rgba(245, 253, 255, .76) 0%,
+        rgba(193, 239, 255, .56) 45%,
+        rgba(159, 226, 255, .64) 100%
+      );
+
+      border: 1.5px solid #a5f3fc;
+      border-radius: 6px 15px 6px 15px;
+
+      color: #0c436d;
+      font-weight: 700;
+
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, .8),
+        inset 0 -3px 7px rgba(71, 165, 230, .2),
+        0 0 0 1px rgba(66, 161, 203, .42),
+        0 0 10px rgba(103, 232, 249, .35);
+
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .75);
+
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .dm-10 .dm-icon {
+      width: 19px;
+      height: 19px;
+
+      color: #087cb5;
+
+      filter: drop-shadow(
+        0 0 3px rgba(255, 255, 255, .9)
+      );
+    }
+
+    /* =========================================================
+       12. dm-11 霓虹弹幕
+       黑色底 · 粉紫色赛博霓虹
+       ========================================================= */
+
+    .dm-11 {
+      padding: 8px 19px;
+
+      background: #08060d;
+
+      border: 1.5px solid #e879f9;
+      border-radius: 8px;
+
+      color: #ffe5ff;
+      font-weight: 800;
+      letter-spacing: .9px;
+
+      box-shadow:
+        0 0 4px #e879f9,
+        0 0 10px rgba(232, 121, 249, .65),
+        0 0 22px rgba(192, 38, 211, .35),
+        inset 0 0 8px rgba(232, 121, 249, .3);
+
+      text-shadow:
+        0 0 3px #ffffff,
+        0 0 7px #e879f9,
+        0 0 13px #d946ef,
+        0 0 22px rgba(217, 70, 239, .75);
+    }
+
+    /* =========================================================
+       13. 无障碍设置
+       系统要求减少动画时自动关闭入场动画
+       ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      .dm {
+        animation: none;
+      }
+    }
+
+
+    /* =========================================================
+       以下均为演示页面样式
+       正式接入直播间时可以删除
+       ========================================================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+
+      font-family:
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+
+    /* 背景切换控件 */
+
+    #theme-toggle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .preview {
+      --page-bg: #081123;
+      --panel-bg: #101e38;
+      --title-color: #f0f6ff;
+      --label-color: #9ab1d5;
+      --line-color: rgba(151, 188, 245, .13);
+      --switch-bg: #20385f;
+      --switch-color: #e4efff;
+
+      min-height: 100vh;
+
+      padding: 38px 18px 50px;
+
+      color: var(--title-color);
+
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(47, 113, 240, .14),
+          transparent 65%
+        ),
+        var(--page-bg);
+
+      transition: background-color .3s, color .3s;
+    }
+
+    #theme-toggle:checked ~ .preview {
+      --page-bg: #edf4ff;
+      --panel-bg: #ffffff;
+      --title-color: #163568;
+      --label-color: #54719b;
+      --line-color: rgba(47, 93, 155, .13);
+      --switch-bg: #dceaff;
+      --switch-color: #16468c;
+    }
+
+    .demo-container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .demo-title {
+      margin: 0 0 7px;
+
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .demo-subtitle {
+      margin: 0;
+
+      font-size: 13px;
+      color: var(--label-color);
+    }
+
+    .theme-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 10px 16px;
+
+      background: var(--switch-bg);
+      color: var(--switch-color);
+
+      border-radius: 999px;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      cursor: pointer;
+      user-select: none;
+
+      transition: transform .2s, background-color .3s;
+    }
+
+    .theme-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .theme-button::before {
+      content: "☀";
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .theme-button::after {
+      content: "切换浅色背景";
+    }
+
+    #theme-toggle:checked ~ .preview .theme-button::before {
+      content: "☾";
+    }
+
+    #theme-toggle:checked ~ .preview .theme-button::after {
+      content: "切换深色背景";
+    }
+
+    #theme-toggle:focus-visible ~ .preview .theme-button {
+      outline: 3px solid #4da3ff;
+      outline-offset: 4px;
+    }
+
+    .demo-list {
+      padding: 8px 24px;
+
+      background: var(--panel-bg);
+
+      border: 1px solid var(--line-color);
+      border-radius: 24px;
+
+      box-shadow: 0 15px 45px rgba(5, 25, 61, .08);
+
+      transition: background-color .3s;
+    }
+
+    .demo-row {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      align-items: center;
+
+      gap: 18px;
+      min-height: 77px;
+
+      padding: 13px 0;
+
+      border-bottom: 1px solid var(--line-color);
+    }
+
+    .demo-row:last-child {
+      border-bottom: none;
+    }
+
+    .demo-label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .demo-label strong {
+      font-size: 14px;
+      color: var(--title-color);
+    }
+
+    .demo-label code {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--label-color);
+    }
+
+    .demo-stage {
+      display: flex;
+      align-items: center;
+
+      min-width: 0;
+      padding: 6px 10px;
+    }
+
+    /* 依次延迟出现，方便展示入场动画 */
+
+    .demo-row:nth-child(1) .dm { animation-delay: .00s; }
+    .demo-row:nth-child(2) .dm  { animation-delay: .08s; }
+    .demo-row:nth-child(3) .dm  { animation-delay: .16s; }
+    .demo-row:nth-child(4) .dm  { animation-delay: .24s; }
+    .demo-row:nth-child(5) .dm  { animation-delay: .32s; }
+    .demo-row:nth-child(6) .dm  { animation-delay: .40s; }
+    .demo-row:nth-child(7) .dm  { animation-delay: .48s; }
+    .demo-row:nth-child(8) .dm  { animation-delay: .56s; }
+    .demo-row:nth-child(9) .dm  { animation-delay: .64s; }
+    .demo-row:nth-child(10) .dm { animation-delay: .72s; }
+    .demo-row:nth-child(11) .dm { animation-delay: .80s; }
+
+    /* 移动端适配 */
+
+    @media (max-width: 560px) {
+      .preview {
+        padding: 25px 12px 40px;
+      }
+
+      .demo-title {
+        font-size: 20px;
+      }
+
+      .demo-list {
+        padding: 6px 16px;
+      }
+
+      .demo-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 19px 0;
+      }
+
+      .demo-label {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .demo-stage {
+        padding: 9px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 纯 CSS 深浅背景切换 -->
+
+  <input
+    type="checkbox"
+    id="theme-toggle"
+    aria-label="切换深浅背景"
+  >
+
+ <main class="preview">
+
+    <div class="demo-container">
+
+      <header class="demo-header">
+
+        <div>
+          <h1 class="demo-title">小鲸鱼直播弹幕</h1>
+          <p class="demo-subtitle">
+            11 种弹幕样式 · 纯 CSS · SVG 矢量图标
+          </p>
+        </div>
+
+        <label
+          class="theme-button"
+          for="theme-toggle"
+          aria-label="切换背景颜色">
+        </label>
+
+      </header>
+
+      <div class="demo-list">
+
+        <!-- ==================================================
+             01. 普通弹幕
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>01　普通弹幕</strong>
+            <code>.dm-1</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-1">
+
+              <!-- 原创鲸鱼尾巴 SVG -->
+              <svg
+                class="dm-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true">
+
+                <path
+                  d="M11.98 11.65
+                     C10.63 7.21 7.18 4.27 2.78 3.78
+                     C1.85 3.68 1.32 4.15 1.41 5.12
+                     C1.82 10.13 4.76 13.72 9.52 14.15
+                     C10.02 16.68 9.43 18.43 8.45 20.13
+                     C9.68 20.92 10.85 21.27 12 21.27
+                     C13.15 21.27 14.32 20.92 15.55 20.13
+                     C14.57 18.43 13.98 16.68 14.48 14.15
+                     C19.24 13.72 22.18 10.13 22.59 5.12
+                     C22.68 4.15 22.15 3.68 21.22 3.78
+                     C16.82 4.27 13.37 7.21 11.98 11.65Z"
+                  fill="currentColor"/>
+
+                <path
+                  d="M4.35 6.36
+                     C6.19 6.79 7.66 7.78 8.69 9.24
+                     M19.65 6.36
+                     C17.81 6.79 16.34 7.78 15.31 9.24"
+                  stroke="#d8f2ff"
+                  stroke-width="1.5"
+                  stroke-linecap="round"/>
+
+              </svg>
+
+              <span>今天的小鲸鱼好可爱！</span>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             02. 主播专属
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>02　主播专属</strong>
+            <code>.dm-2</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-2">
+
+              <!-- 金色皇冠 -->
+              <svg
+                class="dm-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true">
+
+                <path
+                  d="M2.5 7.5
+                     L7.8 11
+                     L12 4.5
+                     L16.2 11
+                     L21.5 7.5
+                     L19.4 17.5
+                     H4.6Z"
+                  fill="currentColor"
+                  stroke="#ffe696"
+                  stroke-width="1"
+                  stroke-linejoin="round"/>
+
+                <path
+                  d="M5 20H19"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"/>
+
+                <circle cx="2.5" cy="6.5" r="1.6" fill="#ffe89b"/>
+                <circle cx="12" cy="3.5" r="1.8" fill="#fff0b1"/>
+                <circle cx="21.5" cy="6.5" r="1.6" fill="#ffe89b"/>
+
+                <path
+                  d="M12 11.4L14 13.6L12 15.8L10 13.6Z"
+                  fill="#fff5cd"/>
+
+              </svg>
+
+              <span>欢迎大家来到直播间！</span>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             03. 自己发送
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>03　自己发送</strong>
+            <code>.dm-3</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-3">
+
+              <!-- 薄荷绿圆形对勾 -->
+              <svg
+                class="dm-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true">
+
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10.5"
+                  fill="currentColor"/>
+
+                <path
+                  d="M6.8 12.2L10.3 15.7L17.4 8.6"
+                  stroke="#064e3b"
+                  stroke-width="2.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+              </svg>
+
+              <span>我来啦，打卡成功～</span>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             04. 666 爆款
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>04　666 爆款</strong>
+            <code>.dm-4</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-4">
+              666666！太强了！
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             05. 彩虹弹幕
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>05　彩虹弹幕</strong>
+            <code>.dm-5</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-5">
+              今天也要闪闪发光！
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             06. 水花气泡
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>06　水花气泡</strong>
+            <code>.dm-6</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-6">
+              咕噜咕噜，冒个泡～
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             07. 云朵弹幕
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>07　云朵弹幕</strong>
+            <code>.dm-7</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-7">
+              软乎乎的云朵飘来啦
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             08. 星星弹幕
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>08　星星弹幕</strong>
+            <code>.dm-8</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-8">
+              送你一整片星空
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             09. 高能预警
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>09　高能预警</strong>
+            <code>.dm-9</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-9">
+              前方高能预警！
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             10. 冰霜弹幕
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>10　冰霜弹幕</strong>
+            <code>.dm-10</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-10">
+
+              <!-- 六角冰晶雪花 -->
+              <svg
+                class="dm-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+
+                <!-- 六条主轴 -->
+                <path
+                  d="M12 1.5V22.5
+                     M2.9 6.75L21.1 17.25
+                     M2.9 17.25L21.1 6.75"/>
+
+                <!-- 上下冰晶 -->
+                <path
+                  d="M9.2 3.7L12 6.2L14.8 3.7
+                     M9.2 20.3L12 17.8L14.8 20.3"/>
+
+                <!-- 左上及右下冰晶 -->
+                <path
+                  d="M6.2 5.2L7 8.9L3.3 10
+                     M17.8 18.8L17 15.1L20.7 14"/>
+
+                <!-- 左下及右上冰晶 -->
+                <path
+                  d="M3.3 14L7 15.1L6.2 18.8
+                     M20.7 10L17 8.9L17.8 5.2"/>
+
+                <path
+                  d="M12 9.2
+                     L14.4 10.6
+                     V13.4
+                     L12 14.8
+                     L9.6 13.4
+                     V10.6Z"
+                  fill="#e2faff"
+                  stroke-width="1.2"/>
+
+              </svg>
+
+              <span>冰冰凉凉，清爽一下</span>
+
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ==================================================
+             11. 霓虹弹幕
+             ================================================== -->
+
+        <div class="demo-row">
+
+          <div class="demo-label">
+            <strong>11　赛博霓虹</strong>
+            <code>.dm-11</code>
+          </div>
+
+          <div class="demo-stage">
+
+            <div class="dm dm-11">
+              今夜全场闪耀！
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

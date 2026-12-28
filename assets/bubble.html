@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>小鲸鱼 AI · 主播对话框</title>
+
+  <style>
+    /* ==========================================================
+       01. 主播对话框公共样式
+       ========================================================== */
+
+    .bubble {
+      /* 主题变量 */
+      --bubble-bg: rgba(10, 25, 55, .92);
+      --bubble-border: #4da3ff;
+      --bubble-glow: rgba(77, 163, 255, .16);
+      --bubble-secondary: #b0c7e9;
+      --bubble-accent: #8ac5ff;
+
+      /* 尾巴位置，可单独调整 */
+      --tail-position: 50%;
+
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+
+      width: fit-content;
+      max-width: 260px;
+      min-width: 0;
+
+      box-sizing: border-box;
+      padding: 10px 14px;
+
+      background: var(--bubble-bg);
+      border: 1px solid var(--bubble-border);
+      border-radius: 16px;
+
+      color: #ffffff;
+
+      font-family:
+        "PingFang SC",
+        "Microsoft YaHei",
+        "Noto Sans SC",
+        Arial,
+        sans-serif;
+
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+
+      overflow-wrap: anywhere;
+
+      box-shadow:
+        0 6px 18px rgba(3, 15, 38, .22),
+        0 2px 6px rgba(3, 15, 38, .14),
+        0 0 14px var(--bubble-glow),
+        inset 0 1px 0 rgba(255, 255, 255, .06);
+
+      transform-origin: var(--tail-position) bottom;
+
+      animation: bubble-enter .52s
+        cubic-bezier(.22, .75, .32, 1) both;
+
+      -webkit-font-smoothing: antialiased;
+
+      /* 让数字宽度保持稳定 */
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bubble,
+    .bubble * {
+      box-sizing: border-box;
+    }
+
+
+    /* ==========================================================
+       02. 对话框底部小尾巴
+       ========================================================== */
+
+    .bubble::after {
+      content: "";
+
+      position: absolute;
+      top: 100%;
+      left: var(--tail-position);
+
+      width: 15px;
+      height: 15px;
+
+      box-sizing: border-box;
+
+      background: var(--bubble-bg);
+
+      border-right: 1px solid var(--bubble-border);
+      border-bottom: 1px solid var(--bubble-border);
+
+      border-bottom-right-radius: 3px;
+
+      transform: translate(-50%, -50%) rotate(45deg);
+
+      clip-path: polygon(
+        0% 100%,
+        100% 0%,
+        100% 100%
+      );
+
+      pointer-events: none;
+    }
+
+
+    /* ==========================================================
+       03. 弹性缩放 + 轻微上浮入场动画
+       ========================================================== */
+
+    @keyframes bubble-enter {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(.8);
+      }
+
+      55% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.045);
+      }
+
+      78% {
+        transform: translateY(1px) scale(.985);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+
+    /* ==========================================================
+       04. 顶部状态栏
+       ========================================================== */
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      min-height: 18px;
+      line-height: 1;
+    }
+
+
+    /* 红色 LIVE 徽章 */
+
+    .bubble-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      gap: 4px;
+
+      height: 17px;
+      padding: 0 6px;
+
+      background: linear-gradient(
+        135deg,
+        #ff5365 0%,
+        #e92345 100%
+      );
+
+      border-radius: 5px;
+
+      color: #ffffff;
+
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: .6px;
+
+      box-shadow:
+        0 0 7px rgba(244, 63, 94, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+
+
+    /* LIVE 白色呼吸灯 */
+
+    .bubble-live::before {
+      content: "";
+
+      display: block;
+      flex-shrink: 0;
+
+      width: 5px;
+      height: 5px;
+
+      background: #ffffff;
+      border-radius: 50%;
+
+      box-shadow: 0 0 4px rgba(255, 255, 255, .85);
+
+      animation: bubble-live-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bubble-live-pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .45;
+      }
+    }
+
+
+    /* 状态小字 */
+
+    .bubble-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+
+      color: var(--bubble-accent);
+
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: .4px;
+    }
+
+
+    /* ==========================================================
+       05. 日常对话款
+       ========================================================== */
+
+    .bubble-text {
+      margin: 0;
+
+      color: #ffffff;
+
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+    }
+
+
+    /* 正文中的重点文字 */
+
+    .bubble-highlight {
+      color: #81c4ff;
+      font-weight: 700;
+    }
+
+
+    /* ==========================================================
+       06. 数字、图标、金额公共结构
+       ========================================================== */
+
+    .bubble-value-row {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+      min-width: 0;
+    }
+
+
+    /* 图标容器 */
+
+    .bubble-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 36px;
+
+      width: 36px;
+      height: 36px;
+
+      border-radius: 11px;
+    }
+
+    .bubble-icon svg {
+      display: block;
+
+      width: 23px;
+      height: 23px;
+
+      overflow: visible;
+    }
+
+
+    /* 金额数字 */
+
+    .bubble-amount {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+
+      gap: 3px;
+
+      min-width: 0;
+
+      font-family:
+        "DIN Alternate",
+        "Arial",
+        "PingFang SC",
+        sans-serif;
+
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: .3px;
+
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    /* 货币符号 */
+
+    .bubble-currency {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+
+    /* 数字单位 */
+
+    .bubble-unit {
+      margin-left: 2px;
+
+      font-family:
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+
+    /* ==========================================================
+       07. 底部统计明细
+       ========================================================== */
+
+    .bubble-details {
+      display: flex;
+      align-items: flex-start;
+
+      gap: 13px;
+
+      padding-top: 8px;
+
+      border-top: 1px solid rgba(151, 188, 245, .18);
+    }
+
+    .bubble-detail {
+      display: flex;
+      flex-direction: column;
+
+      flex: 1 1 0;
+      min-width: 0;
+
+      gap: 3px;
+    }
+
+    .bubble-detail + .bubble-detail {
+      padding-left: 13px;
+
+      border-left: 1px solid rgba(151, 188, 245, .2);
+    }
+
+    .bubble-detail-label {
+      color: var(--bubble-secondary);
+
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .bubble-detail-value {
+      color: #e6f0ff;
+
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    /* ==========================================================
+       08. 余额款 .bubble-balance
+       ========================================================== */
+
+    .bubble-balance {
+      --bubble-accent: #fcd66e;
+
+      width: 238px;
+      max-width: 260px;
+    }
+
+
+    /* 金色钱包图标底座 */
+
+    .bubble-balance .bubble-icon {
+      background: rgba(251, 191, 36, .13);
+
+      border: 1px solid rgba(251, 191, 36, .24);
+
+      color: #fbbf24;
+
+      box-shadow:
+        inset 0 0 8px rgba(251, 191, 36, .06);
+    }
+
+
+    /* 金色余额大数字 */
+
+    .bubble-balance .bubble-amount {
+      color: #fbbf24;
+
+      font-size: 22px;
+      font-weight: 800;
+
+      text-shadow:
+        0 0 10px rgba(251, 191, 36, .22);
+    }
+
+    .bubble-balance .bubble-unit {
+      color: #f5d68a;
+    }
+
+
+    /* 充值金和赠金颜色 */
+
+    .bubble-balance .bubble-recharge-value {
+      color: #ffe5a0;
+    }
+
+    .bubble-balance .bubble-gift-value {
+      color: #91ceff;
+    }
+
+
+    /* ==========================================================
+       09. 收入款 .bubble-income
+       ========================================================== */
+
+    .bubble-income {
+      --bubble-accent: #6ee7b7;
+
+      width: 238px;
+      max-width: 260px;
+    }
+
+
+    /* 绿色上升箭头图标底座 */
+
+    .bubble-income .bubble-icon {
+      background: rgba(52, 211, 153, .13);
+
+      border: 1px solid rgba(52, 211, 153, .25);
+
+      color: #34d399;
+
+      box-shadow:
+        inset 0 0 8px rgba(52, 211, 153, .06);
+    }
+
+
+    /* 绿色收入大数字 */
+
+    .bubble-income .bubble-amount {
+      color: #34d399;
+
+      font-size: 22px;
+      font-weight: 800;
+
+      text-shadow:
+        0 0 10px rgba(52, 211, 153, .25);
+    }
+
+    .bubble-income .bubble-unit {
+      color: #8debc7;
+    }
+
+
+    /* Token 数量 */
+
+    .bubble-income .bubble-token-value {
+      color: #bfdbfe;
+    }
+
+
+    /* 本场累计收入 */
+
+    .bubble-income .bubble-total-value {
+      color: #6ee7b7;
+    }
+
+
+    /* ==========================================================
+       10. 警告款 .bubble-warn
+       ========================================================== */
+
+    .bubble-warn {
+      --bubble-bg: rgba(55, 24, 32, .96);
+      --bubble-border: #f97316;
+      --bubble-glow: rgba(249, 115, 22, .22);
+      --bubble-accent: #ffad66;
+      --bubble-secondary: #f4c9b6;
+
+      width: 248px;
+      max-width: 260px;
+
+      box-shadow:
+        0 6px 18px rgba(35, 9, 8, .25),
+        0 0 15px rgba(249, 115, 22, .19),
+        inset 0 0 16px rgba(249, 115, 22, .055);
+    }
+
+
+    /* 警告内容 */
+
+    .bubble-warning-content {
+      display: flex;
+      align-items: flex-start;
+
+      gap: 9px;
+    }
+
+
+    /* 警告三角形图标 */
+
+    .bubble-warning-icon {
+      display: block;
+      flex: 0 0 23px;
+
+      width: 23px;
+      height: 23px;
+
+      margin-top: 1px;
+
+      color: #fb923c;
+
+      filter: drop-shadow(
+        0 0 4px rgba(249, 115, 22, .2)
+      );
+    }
+
+    .bubble-warning-message {
+      flex: 1;
+      min-width: 0;
+    }
+
+
+    /* 警告标题 */
+
+    .bubble-warning-title {
+      margin: 0 0 3px;
+
+      color: #fff3e8;
+
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+
+    /* 警告说明 */
+
+    .bubble-warning-desc {
+      margin: 0;
+
+      color: #f4c9b6;
+
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+
+    /* 剩余余额 */
+
+    .bubble-warning-amount {
+      color: #ffb35d;
+
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+
+    /* ==========================================================
+       11. 金色渐变充值按钮
+       ========================================================== */
+
+    .bubble-recharge-btn {
+      position: relative;
+      isolation: isolate;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 6px;
+
+      width: 100%;
+      min-height: 36px;
+
+      margin-top: 2px;
+      padding: 8px 16px;
+
+      overflow: hidden;
+
+      background: linear-gradient(
+        135deg,
+        #ffe58a 0%,
+        #fbbf24 50%,
+        #ffab18 100%
+      );
+
+      border: 1px solid rgba(255, 229, 138, .8);
+      border-radius: 10px;
+
+      color: #502b03;
+
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: .5px;
+
+      text-decoration: none;
+      text-align: center;
+
+      cursor: pointer;
+      user-select: none;
+
+      box-shadow:
+        0 3px 8px rgba(245, 158, 11, .25),
+        inset 0 1px 0 rgba(255, 255, 255, .5);
+
+      transition:
+        transform .2s ease,
+        box-shadow .25s ease,
+        filter .25s ease;
+    }
+
+
+    /* 按钮扫光效果 */
+
+    .bubble-recharge-btn::before {
+      content: "";
+
+      position: absolute;
+      z-index: -1;
+
+      top: -50%;
+      left: -60%;
+
+      width: 30%;
+      height: 200%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .48),
+        transparent
+      );
+
+      transform: skewX(-20deg);
+
+      transition: left .55s ease;
+
+      pointer-events: none;
+    }
+
+
+    /* 按钮右侧箭头 */
+
+    .bubble-recharge-btn svg {
+      width: 15px;
+      height: 15px;
+
+      flex-shrink: 0;
+
+      transition: transform .2s ease;
+    }
+
+
+    /* 鼠标悬停发光 */
+
+    .bubble-recharge-btn:hover {
+      transform: translateY(-2px);
+
+      filter: brightness(1.06);
+
+      box-shadow:
+        0 0 8px rgba(251, 191, 36, .65),
+        0 0 20px rgba(251, 191, 36, .38),
+        0 5px 12px rgba(245, 158, 11, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .65);
+    }
+
+    .bubble-recharge-btn:hover::before {
+      left: 135%;
+    }
+
+    .bubble-recharge-btn:hover svg {
+      transform: translateX(3px);
+    }
+
+
+    /* 点击反馈 */
+
+    .bubble-recharge-btn:active {
+      transform: translateY(0) scale(.97);
+
+      box-shadow:
+        0 2px 5px rgba(245, 158, 11, .25);
+    }
+
+
+    /* 键盘聚焦 */
+
+    .bubble-recharge-btn:focus-visible {
+      outline: 3px solid #fff0a8;
+      outline-offset: 3px;
+    }
+
+
+    /* ==========================================================
+       12. 无障碍及减少动画设置
+       ========================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .bubble,
+      .bubble-live::before {
+        animation: none;
+      }
+
+      .bubble-recharge-btn,
+      .bubble-recharge-btn::before,
+      .bubble-recharge-btn svg {
+        transition: none;
+      }
+
+      .bubble-recharge-btn:hover,
+      .bubble-recharge-btn:active {
+        transform: none;
+      }
+    }
+
+
+    /* ==========================================================
+       以下为演示页面专用 CSS
+       正式接入直播间时可以删除
+       ========================================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+
+      font-family:
+        "PingFang SC",
+        "Microsoft YaHei",
+        Arial,
+        sans-serif;
+    }
+
+    #theme-toggle {
+      position: absolute;
+
+      width: 1px;
+      height: 1px;
+
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .preview {
+      --page-bg: #081225;
+      --card-bg: #101f39;
+      --card-border: rgba(124, 172, 245, .16);
+      --title-color: #eff6ff;
+      --second-color: #93afd5;
+      --button-bg: #20385f;
+      --button-text: #e2efff;
+
+      min-height: 100vh;
+
+      padding: 42px 20px;
+
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(52, 126, 240, .15),
+          transparent 60%
+        ),
+        var(--page-bg);
+
+      color: var(--title-color);
+
+      transition: background-color .3s;
+    }
+
+
+    /* 浅色主题 */
+
+    #theme-toggle:checked ~ .preview {
+      --page-bg: #eef5ff;
+      --card-bg: #ffffff;
+      --card-border: rgba(52, 126, 240, .18);
+      --title-color: #163568;
+      --second-color: #54719b;
+      --button-bg: #dceaff;
+      --button-text: #16468c;
+    }
+
+
+    /* 页面容器 */
+
+    .preview-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+
+      gap: 16px;
+
+      margin-bottom: 26px;
+    }
+
+    .preview-title {
+      margin: 0 0 8px;
+
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .preview-subtitle {
+      margin: 0;
+
+      color: var(--second-color);
+
+      font-size: 13px;
+    }
+
+
+    /* 深浅背景切换按钮 */
+
+    .theme-button {
+      display: inline-flex;
+      align-items: center;
+
+      gap: 7px;
+
+      padding: 10px 16px;
+
+      background: var(--button-bg);
+      color: var(--button-text);
+
+      border-radius: 999px;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      cursor: pointer;
+      user-select: none;
+
+      transition: transform .2s;
+    }
+
+    .theme-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .theme-button::before {
+      content: "☀";
+      font-size: 17px;
+    }
+
+    .theme-button::after {
+      content: "切换浅色背景";
+    }
+
+    #theme-toggle:checked ~ .preview .theme-button::before {
+      content: "☾";
+    }
+
+    #theme-toggle:checked ~ .preview .theme-button::after {
+      content: "切换深色背景";
+    }
+
+    #theme-toggle:focus-visible ~ .preview .theme-button {
+      outline: 3px solid #4da3ff;
+      outline-offset: 4px;
+    }
+
+
+    /* 四种状态网格 */
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 20px;
+    }
+
+    .preview-card {
+      display: flex;
+      flex-direction: column;
+
+      min-height: 295px;
+
+      padding: 20px;
+
+      background: var(--card-bg);
+
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+
+      box-shadow: 0 8px 25px rgba(3, 20, 52, .06);
+
+      transition: background-color .3s;
+    }
+
+    .preview-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 8px;
+    }
+
+    .preview-card-header strong {
+      font-size: 14px;
+    }
+
+    .preview-card-header code {
+      color: var(--second-color);
+
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+
+
+    /* 模拟直播主播所在区域 */
+
+    .preview-stage {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+
+      padding-top: 22px;
+    }
+
+    .preview-stage .bubble {
+      max-width: min(260px, 100%);
+    }
+
+
+    /* 主播头像占位 */
+
+    .preview-anchor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      flex: 0 0 54px;
+
+      width: 54px;
+      height: 54px;
+
+      margin-top: 18px;
+
+      background: rgba(52, 126, 240, .12);
+
+      border: 1px solid rgba(77, 163, 255, .35);
+      border-radius: 50%;
+    }
+
+    .preview-anchor svg {
+      display: block;
+
+      width: 43px;
+      height: 43px;
+    }
+
+
+    /* 四种状态依次入场 */
+
+    .preview-card:nth-child(1) .bubble {
+      animation-delay: .05s;
+    }
+
+    .preview-card:nth-child(2) .bubble {
+      animation-delay: .18s;
+    }
+
+    .preview-card:nth-child(3) .bubble {
+      animation-delay: .31s;
+    }
+
+    .preview-card:nth-child(4) .bubble {
+      animation-delay: .44s;
+    }
+
+
+    /* 手机端布局 */
+
+    @media (max-width: 680px) {
+
+      .preview {
+        padding: 26px 14px;
+      }
+
+      .preview-title {
+        font-size: 21px;
+      }
+
+      .preview-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .preview-card {
+        min-height: 260px;
+        padding: 18px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       公共小鲸鱼头像 SVG，仅用于示例预览
+       ======================================================== -->
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="0"
+    height="0"
+    aria-hidden="true"
+    style="position:absolute;overflow:hidden">
+
+    <defs>
+
+      <symbol id="whale-avatar" viewBox="0 0 56 56">
+
+        <!-- 尾巴 -->
+        <path
+          d="M39 32
+             C46 31 47 27 46 23
+             C43 21 43 17 44 15
+             C47 15 50 18 50 21
+             C51 19 54 18 55 19
+             C55 23 53 26 51 26
+             C51 33 46 38 40 39Z"
+          fill="#347EF0"
+          stroke="#173E82"
+          stroke-width="1.6"
+          stroke-linejoin="round"/>
+
+        <!-- 喷水 -->
+        <path
+          d="M23 17
+             C23 12 21 11 19 10
+             C16 9 17 5 20 5
+             C23 5 25 8 25 11
+             C26 7 28 3 31 4
+             C35 5 34 9 31 10
+             C28 11 27 13 27 17Z"
+          fill="#79D8FF"
+          stroke="#173E82"
+          stroke-width="1.5"
+          stroke-linejoin="round"/>
+
+        <!-- 身体 -->
+        <path
+          d="M25 13
+             C38 13 46 20 46 32
+             C46 44 37 49 25 49
+             C12 49 4 43 4 32
+             C4 20 12 13 25 13Z"
+          fill="#347EF0"/>
+
+        <!-- 肚皮 -->
+        <path
+          d="M6 40
+             C13 37 17 36 25 36
+             C33 36 38 37 44 40
+             C41 46 34 49 25 49
+             C16 49 9 46 6 40Z"
+          fill="#F4F7FF"/>
+
+        <!-- 身体轮廓 -->
+        <path
+          d="M25 13
+             C38 13 46 20 46 32
+             C46 44 37 49 25 49
+             C12 49 4 43 4 32
+             C4 20 12 13 25 13Z"
+          fill="none"
+          stroke="#173E82"
+          stroke-width="1.8"/>
+
+        <!-- 高光 -->
+        <path
+          d="M11 23Q14 18 20 17"
+          fill="none"
+          stroke="#B8DEFF"
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+
+        <!-- 圆眼睛 -->
+        <ellipse cx="17" cy="29" rx="3" ry="3.5" fill="#102E62"/>
+        <ellipse cx="33" cy="29" rx="3" ry="3.5" fill="#102E62"/>
+
+        <circle cx="16" cy="27.8" r="1.2" fill="#FFFFFF"/>
+        <circle cx="32" cy="27.8" r="1.2" fill="#FFFFFF"/>
+
+        <!-- 腮红 -->
+        <ellipse cx="11.5" cy="34" rx="3.3" ry="1.8" fill="#FFB1C8"/>
+        <ellipse cx="38.5" cy="34" rx="3.3" ry="1.8" fill="#FFB1C8"/>
+
+        <!-- 微笑 -->
+        <path
+          d="M21 33
+             Q25 35 29 33
+             C29 40 21 40 21 33Z"
+          fill="#FF91A9"
+          stroke="#102E62"
+          stroke-width="1.4"
+          stroke-linejoin="round"/>
+
+      </symbol>
+
+    </defs>
+  </svg>
+
+
+  <!-- 深浅背景切换 -->
+
+  <input
+    type="checkbox"
+    id="theme-toggle"
+    aria-label="切换深浅背景"
+  >
+
+
+  <main class="preview">
+
+    <div class="preview-container">
+
+      <header class="preview-header">
+
+        <div>
+          <h1 class="preview-title">
+            小鲸鱼 AI · 主播对话框
+          </h1>
+
+          <p class="preview-subtitle">
+            4 种状态 · 弹性入场 · SVG 矢量图标
+          </p>
+        </div>
+
+        <label
+          class="theme-button"
+          for="theme-toggle"
+          aria-label="切换背景颜色">
+        </label>
+
+      </header>
+
+
+      <div class="preview-grid">
+
+        <!-- ==================================================
+             01. 日常对话款
+             ================================================== -->
+
+        <section class="preview-card">
+
+          <div class="preview-card-header">
+            <strong>01　日常对话</strong>
+            <code>.bubble</code>
+          </div>
+
+          <div class="preview-stage">
+
+            <!-- 日常对话框开始 -->
+
+            <div class="bubble">
+
+              <div class="bubble-header">
+
+                <span class="bubble-live">
+                  LIVE
+                </span>
+
+                <span class="bubble-status">
+                  小鲸鱼在线
+                </span>
+
+              </div>
+
+              <p class="bubble-text">
+                主人，欢迎回来呀！今天想让我帮你做点什么呢？
+                <span class="bubble-highlight">随时叫我哦～</span>
+              </p>
+
+            </div>
+
+            <!-- 日常对话框结束 -->
+
+            <div class="preview-anchor">
+              <svg aria-hidden="true" viewBox="0 0 56 56">
+                <use href="#whale-avatar"/>
+              </svg>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             02. 余额款
+             ================================================== -->
+
+        <section class="preview-card">
+
+          <div class="preview-card-header">
+            <strong>02　账户余额</strong>
+            <code>.bubble-balance</code>
+          </div>
+
+          <div class="preview-stage">
+
+            <!-- 余额对话框开始 -->
+
+            <div class="bubble bubble-balance">
+
+              <div class="bubble-header">
+
+                <span class="bubble-live">
+                  LIVE
+                </span>
+
+                <span class="bubble-status">
+                  当前账户余额
+                </span>
+
+              </div>
+
+
+              <div class="bubble-value-row">
+
+                <!-- 金色钱包 SVG -->
+
+                <div class="bubble-icon">
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path
+                      d="M3 7
+                         V5.8
+                         C3 4.3 4 3.3 5.4 3
+                         L16 1.8
+                         C17.3 1.65 18 2.4 18 3.7
+                         V6.5"/>
+
+                    <path
+                      d="M5.5 6
+                         H19
+                         C20.65 6 21.5 7.1 21.5 8.5
+                         V18.5
+                         C21.5 20 20.5 21 19 21
+                         H5.5
+                         C4.1 21 3 19.9 3 18.5
+                         V5.8
+                         C3 6 4 6 5.5 6Z"
+                      fill="currentColor"
+                      fill-opacity=".12"/>
+
+                    <path
+                      d="M21.5 10.5
+                         H16.5
+                         C14.8 10.5 13.5 11.8 13.5 13.5
+                         C13.5 15.2 14.8 16.5 16.5 16.5
+                         H21.5"/>
+
+                    <circle
+                      cx="16.8"
+                      cy="13.5"
+                      r="1"
+                      fill="currentColor"
+                      stroke="none"/>
+
+                  </svg>
+
+                </div>
+
+
+                <!-- 账户余额 -->
+
+                <div class="bubble-amount">
+
+                  <span class="bubble-currency">¥</span>
+
+                  <span id="balance-amount">
+                    128.60
+                  </span>
+
+                  <span class="bubble-unit">元</span>
+
+                </div>
+
+              </div>
+
+
+              <!-- 余额明细 -->
+
+              <div class="bubble-details">
+
+                <div class="bubble-detail">
+
+                  <span class="bubble-detail-label">
+                    充值金
+                  </span>
+
+                  <span
+                    class="bubble-detail-value bubble-recharge-value"
+                    id="recharge-balance">
+                    ¥100.00
+                  </span>
+
+                </div>
+
+                <div class="bubble-detail">
+
+                  <span class="bubble-detail-label">
+                    赠金
+                  </span>
+
+                  <span
+                    class="bubble-detail-value bubble-gift-value"
+                    id="gift-balance">
+                    ¥28.60
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- 余额对话框结束 -->
+
+            <div class="preview-anchor">
+              <svg aria-hidden="true" viewBox="0 0 56 56">
+                <use href="#whale-avatar"/>
+              </svg>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             03. 收入款
+             ================================================== -->
+
+        <section class="preview-card">
+
+          <div class="preview-card-header">
+            <strong>03　本轮收入</strong>
+            <code>.bubble-income</code>
+          </div>
+
+          <div class="preview-stage">
+
+            <!-- 收入对话框开始 -->
+
+            <div class="bubble bubble-income">
+
+              <div class="bubble-header">
+
+                <span class="bubble-live">
+                  LIVE
+                </span>
+
+                <span class="bubble-status">
+                  本轮收入到账
+                </span>
+
+              </div>
+
+
+              <div class="bubble-value-row">
+
+                <!-- 绿色上升箭头 SVG -->
+
+                <div class="bubble-icon">
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <!-- 上升趋势线 -->
+
+                    <path
+                      d="M3 16
+                         L9 10
+                         L13 14
+                         L21 5"/>
+
+                    <!-- 箭头 -->
+
+                    <path
+                      d="M14.5 5H21V11.5"/>
+
+                    <!-- 底部统计柱 -->
+
+                    <path
+                      d="M4 20V19
+                         M9 20V15
+                         M14 20V17
+                         M19 20V14"
+                      stroke-width="2.4"
+                      opacity=".55"/>
+
+                  </svg>
+
+                </div>
+
+
+                <!-- 本轮收入 -->
+
+                <div class="bubble-amount">
+
+                  <span>+</span>
+
+                  <span class="bubble-currency">¥</span>
+
+                  <span id="income-amount">
+                    0.86
+                  </span>
+
+                  <span class="bubble-unit">元</span>
+
+                </div>
+
+              </div>
+
+
+              <!-- 收入明细 -->
+
+              <div class="bubble-details">
+
+                <div class="bubble-detail">
+
+                  <span class="bubble-detail-label">
+                    本轮 Token
+                  </span>
+
+                  <span
+                    class="bubble-detail-value bubble-token-value"
+                    id="round-tokens">
+                    1,286
+                  </span>
+
+                </div>
+
+                <div class="bubble-detail">
+
+                  <span class="bubble-detail-label">
+                    本场累计
+                  </span>
+
+                  <span
+                    class="bubble-detail-value bubble-total-value"
+                    id="total-income">
+                    ¥36.80
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- 收入对话框结束 -->
+
+            <div class="preview-anchor">
+              <svg aria-hidden="true" viewBox="0 0 56 56">
+                <use href="#whale-avatar"/>
+              </svg>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             04. 警告款
+             ================================================== -->
+
+        <section class="preview-card">
+
+          <div class="preview-card-header">
+            <strong>04　余额警告</strong>
+            <code>.bubble-warn</code>
+          </div>
+
+          <div class="preview-stage">
+
+            <!-- 警告对话框开始 -->
+
+            <div class="bubble bubble-warn">
+
+              <div class="bubble-header">
+
+                <span class="bubble-live">
+                  LIVE
+                </span>
+
+                <span class="bubble-status">
+                  余额不足提醒
+                </span>
+
+              </div>
+
+
+              <div class="bubble-warning-content">
+
+                <!-- 橙色警告图标 -->
+
+                <svg
+                  class="bubble-warning-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+
+                  <path
+                    d="M10.27 3.87
+                       C11.04 2.53 12.96 2.53 13.73 3.87
+                       L22.03 18.25
+                       C22.8 19.58 21.84 21.25 20.3 21.25
+                       H3.7
+                       C2.16 21.25 1.2 19.58 1.97 18.25Z"
+                    fill="#fb923c"
+                    fill-opacity=".17"
+                    stroke="#fb923c"
+                    stroke-width="1.8"/>
+
+                  <path
+                    d="M12 9V13.8"
+                    stroke="#ffb56b"
+                    stroke-width="2.3"/>
+
+                  <circle
+                    cx="12"
+                    cy="17.2"
+                    r="1.2"
+                    fill="#ffb56b"/>
+
+                </svg>
+
+
+                <div class="bubble-warning-message">
+
+                  <p class="bubble-warning-title">
+                    主人，余额快用完啦！
+                  </p>
+
+                  <p class="bubble-warning-desc">
+
+                    当前仅剩
+
+                    <span
+                      class="bubble-warning-amount"
+                      id="warning-balance">
+                      ¥0.32
+                    </span>
+
+                    <br>
+
+                    及时充值，避免服务中断哦～
+
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- 金色渐变充值按钮 -->
+              <!-- 将 /recharge 替换为实际充值地址 -->
+
+              <a
+                class="bubble-recharge-btn"
+                href="/recharge">
+
+                立即充值
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+
+                  <path d="M4 12H20"/>
+                  <path d="M13 5L20 12L13 19"/>
+
+                </svg>
+
+              </a>
+
+            </div>
+
+            <!-- 警告对话框结束 -->
+
+            <div class="preview-anchor">
+              <svg aria-hidden="true" viewBox="0 0 56 56">
+                <use href="#whale-avatar"/>
+              </svg>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
