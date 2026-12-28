@@ -1,0 +1,68 @@
+{
+  "description": "鲸鱼弹幕直播间 — a danmaku live-stream overlay for DeepSeek Harness: agent activity becomes floating comments, hosted by an original blue whale.",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "immediately": true,
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.5.0"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": {
+      "default": "./cordis.patch.yml"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "danmaku",
+    "live-stream",
+    "overlay",
+    "web-ui",
+    "cordis",
+    "plugin",
+    "fun"
+  ],
+  "license": "MIT",
+  "main": "lib/index.js",
+  "name": "dsh-whale-live",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.2.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zyfgg-666/dsh-whale-live.git"
+  },
+  "homepage": "https://github.com/zyfgg-666/dsh-whale-live",
+  "bugs": {
+    "url": "https://github.com/zyfgg-666/dsh-whale-live/issues"
+  },
+  "author": "zyfgg-666"
+}
