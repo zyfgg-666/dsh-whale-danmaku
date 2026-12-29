@@ -28,7 +28,7 @@ function loadClient() {
       },
     };
     vm.runInNewContext(src, { window, console, setTimeout, clearTimeout });
-    assert.equal(captured.id, "dsh-whale-live");
+    assert.equal(captured.id, "dsh-whale-danmaku");
     const reactStub = {
       createElement: (...args) => ({ args }),
       useState: (v) => [v, () => {}],
@@ -68,23 +68,23 @@ test("host: apply registers routes and whale_announce tool", async () => {
   };
   host.apply(ctx);
   assert.deepEqual(routes.map((r) => r.path), [
-    "/api/dsh-whale-live/events",
-    "/api/dsh-whale-live/announce",
-    "/api/dsh-whale-live/balance",
-    "/api/dsh-whale-live/config",
+    "/api/dsh-whale-danmaku/events",
+    "/api/dsh-whale-danmaku/announce",
+    "/api/dsh-whale-danmaku/balance",
+    "/api/dsh-whale-danmaku/config",
   ]);
   assert.equal(tool.name, "whale_announce");
   const out = await tool.execute({ text: "主播上线", kind: "host" });
   assert.match(out, /主播上线/);
 
   const events = routes[0].fetch;
-  const res = await events(new Request("http://x/api/dsh-whale-live/events?since=0"));
+  const res = await events(new Request("http://x/api/dsh-whale-danmaku/events?since=0"));
   const data = await res.json();
   assert.equal(data.ok, true);
   assert.equal(data.items[0].text, "主播上线");
 
   const announce = routes[1].fetch;
-  const res2 = await announce(new Request("http://x/api/dsh-whale-live/announce", {
+  const res2 = await announce(new Request("http://x/api/dsh-whale-danmaku/announce", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ kind: "user", text: "前排！" }),
@@ -246,7 +246,7 @@ test("client: bubbleKindForClick priority + random states, moneyParts", async ()
   const warn = JSON.stringify(c.renderBubble({ kind: "warn", balance: low.balance, seq: 1 }));
   assert.match(warn, /平台余额少于5块，充点钱再打赏吧/);
   assert.match(warn, /platform\.deepseek\.com\/top_up/);
-  assert.match(warn, /dsh-whale-live-bubble-warn/);
+  assert.match(warn, /dsh-whale-danmaku-bubble-warn/);
   const emptyB = JSON.stringify(c.renderBubble({ kind: "warn", balance: empty.balance, seq: 2 }));
   assert.match(emptyB, /钱包空空/);
   const bal = JSON.stringify(c.renderBubble({ kind: "balance", balance: ok.balance, seq: 3 }));
@@ -269,5 +269,5 @@ test("client: bubble auto-hide timing phases", async () => {
   assert.equal(c.bubblePhaseAt(1000, 11000 + c.BUBBLE_LEAVE_MS - 1), "leaving");
   assert.equal(c.bubblePhaseAt(1000, 11000 + c.BUBBLE_LEAVE_MS), "hidden");
   const leaving = JSON.stringify(c.renderBubble({ kind: "daily", text: "hi", seq: 9, leaving: true }));
-  assert.match(leaving, /dsh-whale-live-bubble-leaving/);
+  assert.match(leaving, /dsh-whale-danmaku-bubble-leaving/);
 });
