@@ -64,5 +64,6 @@
   "bugs": {
     "url": "https://github.com/zyfgg-666/dsh-whale-danmaku/issues"
   },
-  "author": "zyf-666"
+  "author": "zyf-666",
+  "icon": "./icon.png"
 }
