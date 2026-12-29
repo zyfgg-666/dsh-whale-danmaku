@@ -1,6 +1,6 @@
-# Bundle layer for dsh-whale-live (鲸鱼弹幕直播间).
+# Bundle layer for dsh-whale-danmaku (鲸鱼弹幕直播间).
 # Installed via `dsh plugin --profile <profile> add ...`, this package
 # contributes the row below.
 - insert:
-    - id: dsh-whale-live
-      name: 'dsh-whale-live'
+    - id: dsh-whale-danmaku
+      name: 'dsh-whale-danmaku'
