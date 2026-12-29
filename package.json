@@ -46,7 +46,7 @@
   ],
   "license": "MIT",
   "main": "lib/index.js",
-  "name": "dsh-whale-live",
+  "name": "dsh-whale-danmaku",
   "peerDependencies": {
     "@deepseek-ai/dsh-tools": "*"
   },
@@ -55,14 +55,14 @@
     "test": "node --test"
   },
   "type": "module",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zyfgg-666/dsh-whale-live.git"
+    "url": "git+https://github.com/zyfgg-666/dsh-whale-danmaku.git"
   },
-  "homepage": "https://github.com/zyfgg-666/dsh-whale-live",
+  "homepage": "https://github.com/zyfgg-666/dsh-whale-danmaku",
   "bugs": {
-    "url": "https://github.com/zyfgg-666/dsh-whale-live/issues"
+    "url": "https://github.com/zyfgg-666/dsh-whale-danmaku/issues"
   },
-  "author": "zyfgg-666"
+  "author": "zyf-666"
 }
