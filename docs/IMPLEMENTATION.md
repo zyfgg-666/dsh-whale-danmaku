@@ -1,4 +1,4 @@
-# 实现原理 · dsh-whale-live
+# 实现原理 · dsh-whale-danmaku
 
 本文说明插件怎么实现的，方便二次开发。换视觉效果（鲸鱼/弹幕框/对话框）看 [CUSTOMIZE.md](CUSTOMIZE.md)，里面有可直接复制的 AI 提示词模板。
 
@@ -22,13 +22,13 @@ DeepSeek Harness（DSH）插件是一个 npm 包，`package.json` 里声明：
 
 | 路由 | 方法 | 作用 |
 | --- | --- | --- |
-| `/api/dsh-whale-live/events?since=N` | GET | 客户端轮询主播弹幕队列（内存队列，带自增 id） |
-| `/api/dsh-whale-live/announce` | POST | 往队列塞一条弹幕 `{text, kind}`，kind ∈ host/user/danmaku/success/error |
-| `/api/dsh-whale-live/balance` | GET | 服务端用保存的 Key 请求 DeepSeek `GET /user/balance` 并回传解析结果 |
-| `/api/dsh-whale-live/config` | GET/POST | 读/写 DeepSeek Key 配置；GET 只回尾号，永不回全文 |
+| `/api/dsh-whale-danmaku/events?since=N` | GET | 客户端轮询主播弹幕队列（内存队列，带自增 id） |
+| `/api/dsh-whale-danmaku/announce` | POST | 往队列塞一条弹幕 `{text, kind}`，kind ∈ host/user/danmaku/success/error |
+| `/api/dsh-whale-danmaku/balance` | GET | 服务端用保存的 Key 请求 DeepSeek `GET /user/balance` 并回传解析结果 |
+| `/api/dsh-whale-danmaku/config` | GET/POST | 读/写 DeepSeek Key 配置；GET 只回尾号，永不回全文 |
 
 - **模型工具 `whale_announce`**：通过 `ctx.tools` 的 `defineTool` 注册，参数 `text`（必填）+ `kind`（可选）。模型在关键节点主动调用，弹幕进队列，客户端轮询到后以金色皇冠框（dm-2）飘出。注意 `defineTool` 对可选参数的写法有校验要求（不要写 `required: false` 之类不被接受的字段，以你所用 DSH 版本的 schema 为准）。
-- **Key 存储**：`$DSH_HOME/dsh-whale-live/config.json`，权限 `0600`；界面只显示尾号；日志永不打印 Key。环境变量 `DSH_WHALE_LIVE_DEEPSEEK_API_KEY` / `DSH_WHALE_LIVE_DEEPSEEK_BASE_URL` 可覆盖（测试时把 base URL 指向本地代理用）。
+- **Key 存储**：`$DSH_HOME/dsh-whale-danmaku/config.json`，权限 `0600`；界面只显示尾号；日志永不打印 Key。环境变量 `DSH_WHALE_DANMAKU_DEEPSEEK_API_KEY` / `DSH_WHALE_DANMAKU_DEEPSEEK_BASE_URL` 可覆盖（测试时把 base URL 指向本地代理用）。
 - **余额解析** `parseBalance`：取 `balance_infos` 里 CNY 项的 `total_balance / topped_up_balance / granted_balance` 与 `is_available`。`balanceStateOf` 分三档：`empty`（≤0 或不可用）、`low`（< ¥5）、`ok`。
 
 ## Client 半侧（lib/client.js）
