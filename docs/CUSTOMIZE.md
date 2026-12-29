@@ -14,7 +14,7 @@
 
 ## 2. 弹幕框（11 种）
 
-**在哪**：`lib/client.js` 的 CSS 段（类名带 `dsh-whale-live-` 前缀防冲突）与 `dmStyleFor(kind, rand)` 分配函数；图标为内联 SVG（鲸鱼尾巴/皇冠/对勾/雪花）。
+**在哪**：`lib/client.js` 的 CSS 段（类名带 `dsh-whale-danmaku-` 前缀防冲突）与 `dmStyleFor(kind, rand)` 分配函数；图标为内联 SVG（鲸鱼尾巴/皇冠/对勾/雪花）。
 
 | 类 | 款式 | 触发 |
 | --- | --- | --- |
@@ -115,13 +115,13 @@ an original cute {color} {animal} mascot streamer character, chubby round body, 
 ### 模板 E · 接入插件（代码 AI，附上你的设计代码）
 
 ```
-这是 DeepSeek Harness 插件 dsh-whale-live 的结构：lib/client.js 是客户端半侧，
+这是 DeepSeek Harness 插件 dsh-whale-danmaku 的结构：lib/client.js 是客户端半侧，
 whaleSvg(state) 渲染吉祥物（state: idle/thinking/working/generating/waiting/success/error，
 三张脸 normal/success/error），dmStyleFor(kind) 分配弹幕样式类 .dm-1..dm-11
 （kind: host/user/success/error/普通），renderBubble(bubble) 渲染四态对话框
 （daily/balance/income/warn），气泡出现 10 秒自动消失。
 我有一份新的{吉祥物 SVG / 弹幕 CSS / 对话框 CSS}（附在下面），请把它接进插件：
-1. 视觉代码原样保留，只做类名加前缀 dsh-whale-live-、去掉演示页样式、适配定位
+1. 视觉代码原样保留，只做类名加前缀 dsh-whale-danmaku-、去掉演示页样式、适配定位
 2. 状态映射保持不变：success 用成功脸、error 用报错脸、其余日常脸；
    主播弹幕金框、自己发绿框、成功火焰、报错预警、普通随机池加稀有款
 3. 不要改弹幕飞行外层与 chip 内层的两层结构，不要改 10 秒气泡生命周期
@@ -131,6 +131,6 @@ whaleSvg(state) 渲染吉祥物（state: idle/thinking/working/generating/waitin
 ## 5. 改完自测清单
 
 - `npm run check && npm test`
-- 本地安装：`dsh plugin --profile web add /path/to/dsh-whale-live`，启动 Web UI 看鲸鱼/弹幕/气泡
+- 本地安装：`dsh plugin --profile web add /path/to/dsh-whale-danmaku`，启动 Web UI 看鲸鱼/弹幕/气泡
 - 触发四态：发一条消息（日常/成功）、断网或错 Key（报错）、点鲸鱼（余额/收入/警告）
 - 浅色与深色主题、窄窗口下各看一遍不溢出、不重叠
